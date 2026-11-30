@@ -1,0 +1,30 @@
+# The API with its own PostgreSQL.
+#
+#   docker compose up --build            start both; the API applies its migrations on startup
+#   docker compose run --rm api seed     load the synthetic sample dataset
+#   docker compose down                  stop and remove everything, including the data
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: racing
+      POSTGRES_USER: racing
+      POSTGRES_PASSWORD: racing
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready --username racing --dbname racing"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/racing
+      DATABASE_USER: racing
+      DATABASE_PASSWORD: racing
+    ports:
+      - "8080:8080"

@@ -1,0 +1,10 @@
+.git
+.github
+.bsp
+.idea
+.metals
+.bloop
+.vscode
+target
+project/target
+project/project
