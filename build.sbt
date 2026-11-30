@@ -45,6 +45,8 @@ lazy val root = (project in file("."))
     Compile / mainClass := Some("racing.Main"),
     run / fork          := true,
     Test / fork         := true,
+    // A forked run would otherwise copy the whole classpath into target/ every time.
+    bgCopyClasspath := false,
     Test / javaOptions ++= Seq("-Duser.timezone=UTC"),
     // Universal/Docker packaging: skip API docs and sources.
     Compile / doc / sources                := Seq.empty,

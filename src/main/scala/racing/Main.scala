@@ -32,5 +32,5 @@ object Main extends ZIOAppDefault:
       case List("seed", number) if number.toLongOption.isDefined =>
         App.seed(number.toLong).provide(AppConfig.layer, database)
       case _ =>
-        Console.printLineError(usage) *> ZIO.fail(IllegalArgumentException("unrecognised arguments"))
+        Console.printLineError(usage) *> exit(ExitCode.failure)
     }
